@@ -1,0 +1,27 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+  pre_build:
+    commands:
+      # export the env variables
+      - echo VITE_API_BASE_URL=${VITE_API_BASE_URL} >> .env
+      - echo VITE_SITE_KEY_CAPTCHA=${VITE_SITE_KEY_CAPTCHA} >> .env
+      - echo VITE_SECRET_KEY_AES=${VITE_SECRET_KEY_AES} >> .env
+      - echo GENERATE_SOURCEMAP=${GENERATE_SOURCEMAP} >> .env
+      #installs dependencies into the node_modules/ directory
+      - npm install
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo Compiling
+      - npm run build
+  post_build:
+    commands:
+      - echo Build completed on `date`
+# Include only the files required for your application to run.
+artifacts:
+  name: s3revision-{date}
+  files:
+    - "**/*"

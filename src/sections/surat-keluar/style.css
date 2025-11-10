@@ -1,0 +1,13 @@
+.css-1uuwluj-MuiPaper-root-MuiDrawer-paper{
+  border-radius: 10px 0 0 10px;
+}
+
+.select__control {
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 7px !important;
+  padding: 8px;
+}
+
+.select__menu {
+  z-index: 9999 !important;
+}
